@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Каталог товаров</title>
+</head>
+<body>
+    <h1>Каталог товаров</h1>
+    <div>
+        {% for product in page_obj %}
+            <div>
+                <h2>{{ product.name }}</h2>
+                <p>Описание: {{ product.description }}</p>
+                <p>Цена: {{ product.price }} руб.</p>
+                <img src="{{ product.image.url }}" alt="Изображение продукта" width="150"  height="200" />
+            </div>
+        {% endfor %}
+    </div>
+
+    <div>
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}"><-</a>
+        {% endif %}
+
+        Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}">-></a>
+        {% endif %}
+    </div>
+</body>
+</html>
